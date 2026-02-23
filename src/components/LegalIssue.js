@@ -1,37 +1,79 @@
-import React from "react";
+import React, { useState } from "react";
 
 function LegalIssue() {
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const askBackend = async () => {
+    if (!question.trim()) {
+      alert("Please enter your issue first");
+      return;
+    }
+
+    setLoading(true);
+    setAnswer("");
+
+    try {
+      const res = await fetch("http://localhost:5000/ask", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          question: question,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.answer) {
+        setAnswer(data.answer);
+      } else {
+        setAnswer("Sorry, no response received. Please try again.");
+      }
+
+    } catch (err) {
+      console.error(err);
+      setAnswer("Server error. Please check if backend is running.");
+    }
+
+    setLoading(false);
+  };
+
   return (
     <div className="card">
       <h2>Describe your legal issue</h2>
 
       <textarea
         placeholder="E.g., My landlord is evicting me without notice."
-      ></textarea>
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
+      />
 
-      <button className="primary-btn">Ask</button>
+      <button
+        className="primary-btn"
+        onClick={askBackend}
+        disabled={loading}
+      >
+        {loading ? "Thinking..." : "Ask"}
+      </button>
 
-      <div className="response">
-        <h3>AI Response</h3>
-        <p><strong>Category:</strong> Tenant Rights</p>
-        <p><strong>Relevant Law:</strong> Rent Control Act</p>
+      {answer && (
+        <div className="response">
+          <h3>AI Response</h3>
 
-        <p><strong>Your Rights:</strong> 
-          Your landlord cannot evict you without proper notice as per rental agreement and local law.
-        </p>
+          {/* This keeps line breaks from backend */}
+          <p style={{ whiteSpace: "pre-line" }}>
+            {answer}
+          </p>
 
-        <p><strong>Suggested Actions:</strong></p>
-        <ul>
-          <li>Review rental agreement</li>
-          <li>Contact Rent Control Authority</li>
-        </ul>
-
-        <p><strong>Legal Assistance:</strong> Call 1800-XXXX-XXXX</p>
-
-        <p className="disclaimer">
-          Disclaimer: This is general guidance. Please consult a lawyer for legal advice.
-        </p>
-      </div>
+          <p className="disclaimer">
+            Disclaimer: This is general guidance. Please consult a lawyer for
+            legal advice.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
