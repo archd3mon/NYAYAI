@@ -1,70 +1,139 @@
-# Getting Started with Create React App
+# ⚖️ NYAYAI — Simple Legal Help for Everyone
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **AI-powered legal awareness platform for Indian citizens.**  
+> Free • Confidential • Available in Hindi & English
 
-## Available Scripts
+NYAYAI is a mobile-first web application that provides accessible, AI-driven legal guidance to rural citizens, workers, women, senior citizens, and anyone unfamiliar with the legal system. It uses a local Ollama-powered LLM (Mistral) — no cloud API keys required, no data leaves your machine.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- 🤖 **AI Legal Chat** — Powered by Ollama (Mistral), runs fully offline
+- 🎙️ **Voice Input** — Speak your problem using the browser's Speech Recognition API
+- 🗂️ **Quick Action Topics** — Police Complaint, Property Dispute, Domestic Violence, Job & Salary, Government Schemes, Consumer Complaint
+- 🌐 **Hindi / English Toggle** — Full bilingual support; AI responds in the selected language using native Devanagari script
+- 🚨 **Emergency Card** — One-tap shortcuts to call Police (100) and Emergency (112)
+- 🔊 **Read Aloud** — AI responses can be read out via Speech Synthesis
+- 📄 **Download as PDF** — Save any AI response as a printable PDF
+- 🌙 **Dark Mode** — Automatic via system preference
+- ♿ **Accessible** — 18px+ body font, 48px touch targets, WCAG AA contrast, ARIA labels
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🏗️ Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Layer | Technology |
+|---|---|
+| Frontend | React 19 (Create React App) |
+| Styling | Vanilla CSS with design tokens |
+| AI Backend | Node.js + Express + Axios |
+| LLM | [Ollama](https://ollama.com) running `mistral` locally |
+| Voice | Browser Web Speech API (SpeechRecognition + SpeechSynthesis) |
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- [Node.js](https://nodejs.org) v18+
+- [Ollama](https://ollama.com) installed and running
+- `mistral` model pulled
 
-### `npm run eject`
+### 1. Install Ollama
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 2. Pull the Mistral model
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+ollama pull mistral
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+> This downloads ~4.4 GB once. Ollama runs as a background systemd service automatically after install.
 
-## Learn More
+### 3. Clone & install dependencies
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+git clone <repository_url>
+cd NYAYAI
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# Frontend
+npm install
 
-### Code Splitting
+# Backend
+cd backend && npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 4. Run the app
 
-### Analyzing the Bundle Size
+**Terminal 1 — Backend:**
+```bash
+cd backend
+node server.js
+# → Backend running on http://localhost:5000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Terminal 2 — Frontend:**
+```bash
+# from project root
+npm start
+# → App running on http://localhost:3000
+```
 
-### Making a Progressive Web App
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 📁 Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```
+NYAYAI/
+├── public/                  # Static assets & index.html
+├── src/
+│   ├── index.css            # Design token system (colors, spacing, typography)
+│   ├── App.js               # Root — view routing (landing ↔ chat) + language state
+│   └── components/
+│       ├── LandingPage.js   # Hero, input, trust badges, quick actions, footer
+│       ├── ChatInterface.js # WhatsApp-style AI chat with voice input
+│       ├── MessageBubble.js # AI/user message bubbles with Read Aloud & PDF
+│       ├── QuickActions.js  # 6-card legal topic grid
+│       ├── EmergencyCard.js # Emergency helpline shortcuts (100, 112)
+│       ├── LanguageToggle.js# EN / हि pill toggle
+│       ├── VoiceButton.js   # Mic button with SpeechRecognition
+│       └── Footer.js        # Trust badge, links, disclaimer
+└── backend/
+    ├── server.js            # Express API — hybrid legal DB + Ollama AI fallback
+    └── package.json
+```
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🧠 How the AI Works
 
-### `npm run build` fails to minify
+The backend uses a **hybrid approach**:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. **Local Legal DB** — Keyword-matched responses for common topics (eviction, salary, harassment, caste violence, abuse). Instant, no AI needed.
+2. **Ollama / Mistral fallback** — For all other queries, a structured prompt is sent to the local Mistral model.
+
+When Hindi is selected, the **entire prompt is written in Devanagari** — this is the key to getting proper Devanagari output from Mistral instead of Romanized transliteration.
+
+---
+
+## ♿ Accessibility & Design Principles
+
+- Minimum **18px** body font size
+- All interactive elements have **minimum 48px height** (touch-friendly)
+- **Icon + label** everywhere — never icon-only
+- **High contrast** colour palette (WCAG AA)
+- Reassuring, non-intimidating copy: *"You are not alone."*
+- Optimised for **low-end Android phones** on 2G/3G connections
+
+---
+
+## 📜 Disclaimer
+
+NYAYAI provides **general legal information only**. It is not a substitute for professional legal advice. For your specific situation, please consult a qualified lawyer or visit your nearest District Legal Services Authority (DLSA) for free legal aid.

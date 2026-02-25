@@ -1,24 +1,49 @@
-import React, { useState } from "react";
-import Header from "./components/Header";
-import Tabs from "./components/Tabs";
-import LegalIssue from "./components/LegalIssue";
-import ActExplanation from "./components/ActExplanation";
-import VoiceHelp from "./components/Voicehelp";
+import React, { useState, useEffect } from "react";
+import LandingPage from "./components/LandingPage";
+import ChatInterface from "./components/ChatInterface";
+import "./index.css";
+import "./App.css";
 
 function App() {
-  const [activeTab, setActiveTab] = useState("issue");
+  const [view, setView] = useState("landing"); // "landing" | "chat"
+  const [language, setLanguage] = useState(() => {
+    return localStorage.getItem("nyayai_lang") || "en";
+  });
+  const [prePrompt, setPrePrompt] = useState("");
+  const [conversation, setConversation] = useState([]);
 
-  const renderTab = () => {
-    if (activeTab === "issue") return <LegalIssue />;
-    if (activeTab === "act") return <ActExplanation />;
-    if (activeTab === "voice") return <VoiceHelp />;
+  useEffect(() => {
+    localStorage.setItem("nyayai_lang", language);
+  }, [language]);
+
+  const handleStartChat = (prompt = "") => {
+    setPrePrompt(prompt);
+    setView("chat");
+  };
+
+  const handleBackToLanding = () => {
+    setView("landing");
+    setPrePrompt("");
   };
 
   return (
-    <div className="app">
-      <Header />
-      <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
-      <div className="content">{renderTab()}</div>
+    <div className="nyayai-root">
+      {view === "landing" ? (
+        <LandingPage
+          language={language}
+          setLanguage={setLanguage}
+          onStartChat={handleStartChat}
+        />
+      ) : (
+        <ChatInterface
+          language={language}
+          setLanguage={setLanguage}
+          prePrompt={prePrompt}
+          conversation={conversation}
+          setConversation={setConversation}
+          onBack={handleBackToLanding}
+        />
+      )}
     </div>
   );
 }
